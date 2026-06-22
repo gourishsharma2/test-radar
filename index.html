@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Radar</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="header__title">Test Radar</h1>
+      <p class="header__subtitle">Select a platform to explore use cases</p>
+    </header>
+
+    <div class="tab-layout">
+      <!-- Horizontal tabs -->
+      <nav class="tab-nav" role="tablist" aria-label="Platforms">
+        <button
+          class="tab tab--active"
+          id="tab-marketplace"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-marketplace"
+          data-tab="marketplace"
+          type="button"
+        >
+          <span class="tab__icon" aria-hidden="true">🛒</span>
+          <span class="tab__label">Marketplace</span>
+          <span class="tab__count">3 categories</span>
+        </button>
+
+        <button
+          class="tab"
+          id="tab-saas"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-saas"
+          data-tab="saas"
+          type="button"
+        >
+          <span class="tab__icon" aria-hidden="true">☁</span>
+          <span class="tab__label">SAAS</span>
+          <span class="tab__count">2 categories</span>
+        </button>
+      </nav>
+
+      <!-- Tab content -->
+      <div class="tab-content">
+        <section
+          id="panel-marketplace"
+          class="tab-panel tab-panel--active"
+          role="tabpanel"
+          aria-labelledby="tab-marketplace"
+        >
+          <h2 class="tab-panel__heading">Marketplace</h2>
+          <p class="tab-panel__description">Select a category to view subcategories and trigger test jobs.</p>
+          <div id="marketplace-categories" class="category-grid"></div>
+        </section>
+
+        <section
+          id="panel-saas"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-saas"
+          hidden
+        >
+          <h2 class="tab-panel__heading">SAAS</h2>
+          <p class="tab-panel__description">Select a category to view subcategories and trigger test jobs.</p>
+          <div id="saas-categories" class="category-grid"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom sheet -->
+  <div id="sheet-overlay" class="sheet-overlay" hidden>
+    <div class="sheet-backdrop" data-sheet-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet__handle" aria-hidden="true"></div>
+      <div class="sheet__header">
+        <div>
+          <p class="sheet__platform" id="sheet-platform"></p>
+          <h3 class="sheet__title" id="sheet-title"></h3>
+        </div>
+        <button class="sheet__close" data-sheet-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="sheet__body" id="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
