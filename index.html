@@ -8,12 +8,62 @@
 </head>
 <body>
   <div class="app">
-    <header class="header">
-      <h1 class="header__title">Test Radar</h1>
-      <p class="header__subtitle">Select a platform to explore use cases</p>
+    <header class="app-topbar">
+      <div class="app-topbar__brand">
+        <div class="app-topbar__logo-wrap">
+          <img
+            class="app-topbar__logo"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTY6KqrR4Th1xrWY-kKZIPOzD8xO-PkxQV1eg&s"
+            alt="WheelsEye"
+          />
+        </div>
+        <span class="app-topbar__divider" aria-hidden="true"></span>
+        <div class="app-topbar__titles">
+          <h1 class="app-topbar__title">Test Radar</h1>
+          <p class="app-topbar__tagline">F.R.I.D.A.Y. for Test Data Creation</p>
+        </div>
+      </div>
+
+      <div
+        id="vpn-banner"
+        class="vpn-banner vpn-banner--checking vpn-banner--compact"
+        role="status"
+        aria-live="polite"
+      >
+        <span id="vpn-banner-icon" class="vpn-banner__icon" aria-hidden="true">⏳</span>
+        <p id="vpn-banner-text" class="vpn-banner__text">Checking VPN…</p>
+        <button id="vpn-retry-btn" type="button" class="vpn-banner__retry">Retry</button>
+      </div>
     </header>
 
+    <section id="recent-jobs" class="recent-jobs" hidden>
+      <div class="recent-jobs__head">
+        <h2 class="recent-jobs__title">
+          Your recent jobs
+          <span id="recent-jobs-count" class="recent-jobs__count"></span>
+        </h2>
+      </div>
+      <div id="recent-jobs-list" class="recent-jobs__list" role="list"></div>
+    </section>
+
     <div class="tab-layout">
+      <div id="vpn-gate" class="vpn-gate" hidden>
+        <div class="vpn-gate__card">
+          <span class="vpn-gate__icon" aria-hidden="true">🔒</span>
+          <h2 class="vpn-gate__title">Connect VPN to use Test Radar</h2>
+          <p class="vpn-gate__text">
+            Jenkins jobs and build triggers are only available on the company network.
+            Please connect to VPN, then check again.
+          </p>
+          <p class="vpn-gate__help">
+            Don't have VPN access?
+            <a class="vpn-gate__email" href="mailto:Devops@wheelseye.com">Email Devops@wheelseye.com</a>
+            to request access.
+          </p>
+          <button id="vpn-gate-retry" type="button" class="vpn-gate__retry">Check VPN again</button>
+        </div>
+      </div>
+
       <!-- Horizontal tabs -->
       <nav class="tab-nav" role="tablist" aria-label="Platforms">
         <button
@@ -25,7 +75,6 @@
           data-tab="marketplace"
           type="button"
         >
-          <span class="tab__icon" aria-hidden="true">🛒</span>
           <span class="tab__label">Marketplace</span>
           <span class="tab__count">3 categories</span>
         </button>
@@ -39,7 +88,6 @@
           data-tab="saas"
           type="button"
         >
-          <span class="tab__icon" aria-hidden="true">☁</span>
           <span class="tab__label">SAAS</span>
           <span class="tab__count">2 categories</span>
         </button>
@@ -53,8 +101,6 @@
           role="tabpanel"
           aria-labelledby="tab-marketplace"
         >
-          <h2 class="tab-panel__heading">Marketplace</h2>
-          <p class="tab-panel__description">Select a category to view subcategories and trigger test jobs.</p>
           <div id="marketplace-categories" class="category-grid"></div>
         </section>
 
@@ -65,8 +111,6 @@
           aria-labelledby="tab-saas"
           hidden
         >
-          <h2 class="tab-panel__heading">SAAS</h2>
-          <p class="tab-panel__description">Select a category to view subcategories and trigger test jobs.</p>
           <div id="saas-categories" class="category-grid"></div>
         </section>
       </div>
@@ -87,6 +131,41 @@
       </div>
       <div class="sheet__body" id="sheet-body"></div>
     </div>
+  </div>
+
+  <!-- Build parameters bottom sheet -->
+  <div id="build-sheet-overlay" class="sheet-overlay" hidden>
+    <div class="sheet-backdrop" data-build-sheet-close></div>
+    <div class="sheet sheet--build" role="dialog" aria-modal="true" aria-labelledby="build-sheet-title">
+      <div class="sheet__handle" aria-hidden="true"></div>
+      <div class="sheet__header">
+        <div>
+          <p class="sheet__platform">Run Jenkins job</p>
+          <h3 class="sheet__title" id="build-sheet-title"></h3>
+        </div>
+        <button class="sheet__close" data-build-sheet-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="sheet__body">
+        <div id="build-sheet-loading" class="build-sheet__loading" hidden>Loading build parameters…</div>
+        <div id="build-sheet-error" class="build-sheet__error" hidden></div>
+        <form id="build-form" class="build-form" hidden>
+          <div id="build-params" class="build-form__params"></div>
+          <button id="build-submit-btn" type="submit" class="jenkins-btn">Run job</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Build progress panel -->
+  <div id="build-tracker" class="build-tracker" hidden>
+    <div class="build-tracker__head">
+      <div class="build-tracker__head-copy">
+        <span class="build-tracker__title">Build progress</span>
+        <span id="build-tracker-count" class="build-tracker__count"></span>
+      </div>
+      <p class="build-tracker__subtitle">Track QA job runs here.</p>
+    </div>
+    <ul id="build-tracker-list" class="build-tracker__list"></ul>
   </div>
 
   <!-- Toast -->
